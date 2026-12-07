@@ -1,0 +1,348 @@
+/* =========================================================
+   STYLE.CSS - APLIKASI PENGOLAHAN NILAI SISWA
+   Mengatur tampilan, warna, layout, tabel, dan responsivitas.
+   ========================================================= */
+
+/* 1. PENGATURAN DASAR HALAMAN */
+:root {
+    font-family: 'Inter', Arial, sans-serif;
+    color: #172033;
+    background: #f4f7fb;
+}
+
+/* Menghitung padding dan border ke dalam ukuran elemen */
+* {
+    box-sizing: border-box;
+}
+
+/* Mengatur tampilan dasar halaman */
+body {
+    margin: 0;
+    background: #f4f7fb;
+}
+
+/* Pembungkus utama agar konten berada di tengah */
+.container {
+    width: min(1120px, calc(100% - 36px));
+    margin: 36px auto;
+}
+
+/* 2. KARTU DAN HEADER */
+
+/* Tampilan umum kartu */
+.card {
+    background: #fff;
+    border: 1px solid #e8edf4;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(20, 35, 60, .05);
+}
+
+/* Bagian kepala aplikasi */
+.header {
+    text-align: center;
+    padding: 28px 20px 22px;
+}
+
+/* Kotak tempat logo */
+.logo {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* Gambar logo menyesuaikan kotaknya tanpa terpotong */
+.logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0;
+    background: transparent;
+}
+
+/* Judul utama aplikasi */
+h1 {
+    margin: 0;
+    font-size: clamp(21px, 4vw, 28px);
+    letter-spacing: -.7px;
+}
+
+/* Keterangan di bawah judul */
+.subtitle {
+    margin: 8px 0 0;
+    color: #738096;
+    font-size: 13px;
+}
+
+/* Garis pemisah di bawah header */
+.line {
+    height: 3px;
+    margin: 0 22px;
+    background: #172033;
+    border-radius: 5px;
+}
+
+/* 3. BAGIAN FORMULIR DAN INPUT */
+
+/* Jarak bagian dalam setiap section */
+.section {
+    padding: 24px;
+    margin-top: 20px;
+}
+
+/* Judul pada setiap bagian */
+h2 {
+    margin: 0 0 18px;
+    font-size: 18px;
+}
+
+/* Formulir tersusun dalam empat kolom */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+    align-items: end;
+}
+
+/* Label pada setiap input */
+label {
+    display: block;
+    margin-bottom: 7px;
+    color: #596579;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Kotak input data siswa */
+input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+    outline: none;
+    font: inherit;
+    font-size: 13px;
+}
+
+/* Efek saat input sedang dipilih */
+input:focus {
+    border-color: #16834b;
+    box-shadow: 0 0 0 3px rgba(22, 131, 75, .1);
+}
+
+/* Tampilan tombol dan tautan bergaya tombol */
+button, .button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 17px;
+    border: 0;
+    border-radius: 9px;
+    background: #16834b;
+    color: white;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Efek ketika kursor diarahkan ke tombol */
+button:hover, .button:hover {
+    background: #116b3c;
+}
+
+/* Pesan kesalahan pada formulir */
+.error {
+    margin: 14px 0 0;
+    color: #c03945;
+    font-size: 13px;
+}
+
+/* 4. RINGKASAN STATISTIK */
+
+/* Lima kotak statistik sejajar dalam satu baris pada layar lebar */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+/* Tampilan masing-masing kotak statistik */
+.stat {
+    min-width: 0;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+}
+
+/* Label statistik */
+.stat-label {
+    color: #78849a;
+    font-size: 12px;
+}
+
+/* Angka statistik */
+.stat-value {
+    margin-top: 9px;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+}
+
+/* 5. TABEL DATA SISWA */
+
+/* Membuat tabel bisa digeser secara horizontal di layar kecil */
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Pengaturan dasar tabel */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+/* Sel judul dan isi tabel */
+th, td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #edf0f5;
+    text-align: left;
+}
+
+/* Baris judul kolom tabel */
+th {
+    background: #f7f9fc;
+    color: #647086;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Tautan untuk membuka detail siswa */
+.detail-link {
+    color: #315ccf;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Warna hijau untuk status lulus */
+.lulus {
+    color: #16834b;
+    font-weight: 700;
+}
+
+/* Warna merah untuk status tidak lulus */
+.tidak-lulus {
+    color: #d04444;
+    font-weight: 700;
+}
+
+/* 6. HALAMAN DETAIL SISWA */
+
+/* Membatasi lebar halaman detail dan meletakkannya di tengah */
+.detail-box {
+    max-width: 720px;
+    margin: 24px auto;
+}
+
+/* Susunan kotak ringkasan nilai pada halaman detail */
+.detail-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+/* Tampilan masing-masing kotak detail */
+.detail-item {
+    flex: 1;
+    min-width: 130px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f7f9fc;
+}
+
+/* Keterangan kecil dalam kotak detail */
+.detail-item small {
+    display: block;
+    color: #78849a;
+    margin-bottom: 7px;
+}
+
+/* Nilai atau status dalam kotak detail */
+.detail-item strong {
+    font-size: 18px;
+}
+
+/* 7. FOOTER */
+
+/* Tampilan teks bagian paling bawah halaman */
+.footer {
+    padding: 22px 10px;
+    color: #8791a2;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* 8. RESPONSIVE - TABLET */
+/* Mengatur layout ketika lebar layar maksimal 760px */
+@media (max-width: 760px) {
+    /* Formulir menjadi dua kolom */
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Statistik menjadi tiga kolom */
+    .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* 9. RESPONSIVE - HANDPHONE */
+/* Mengatur layout ketika lebar layar maksimal 440px */
+@media (max-width: 440px) {
+    /* Memperkecil lebar dan jarak pembungkus utama */
+    .container {
+        width: min(100% - 22px, 1120px);
+        margin: 18px auto;
+    }
+
+    /* Memperkecil jarak dalam kartu */
+    .section {
+        padding: 17px;
+    }
+
+    /* Formulir menjadi satu kolom */
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Statistik menjadi dua kolom */
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    /* Memperkecil jarak dalam kotak statistik */
+    .stat {
+        padding: 14px;
+    }
+
+    /* Memperkecil angka statistik */
+    .stat-value {
+        font-size: 21px;
+    }
+}
